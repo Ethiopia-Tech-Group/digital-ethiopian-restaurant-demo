@@ -1,9 +1,14 @@
+"use client"
+
+import { useState } from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { MenuGrid } from "@/components/menu-grid"
 import { MenuCategories } from "@/components/menu-categories"
 
 export default function MenuPage() {
+  const [activeCategory, setActiveCategory] = useState("all")
+
   return (
     <div className="min-h-screen">
       <Navigation />
@@ -25,8 +30,8 @@ export default function MenuPage() {
       {/* Menu Content */}
       <section className="py-12 bg-background">
         <div className="container mx-auto px-4">
-          <MenuCategories />
-          <MenuGrid />
+          <MenuCategories activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
+          <MenuGrid activeCategory={activeCategory} />
         </div>
       </section>
 

@@ -116,12 +116,20 @@ const menuItems = [
     image: "/fresh-tropical-fruit-juice-in-glass.jpg",
   },
 ]
+interface MenuGridProps {
+  activeCategory: string
+}
 
-export function MenuGrid() {
+export function MenuGrid({ activeCategory }: MenuGridProps) {
+  const filteredItems = menuItems.filter((item) => {
+    if (activeCategory === "all") return true
+    if (activeCategory === "special") return item.special
+    return item.category === activeCategory
+  })
   const { addItem, removeItem, getItemQuantity } = useOrderStore()
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {menuItems.map((item) => (
+      {filteredItems.map((item) => (
         <Card key={item.id} className="overflow-hidden py-0 hover:shadow-lg transition-shadow">
           <div className="relative h-56">
             <img src={item.image || "/placeholder.svg"} alt={item.name} className="w-full h-full object-cover" />

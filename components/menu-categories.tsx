@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { Button } from "@/components/ui/button"
 
 const categories = [
@@ -10,10 +9,12 @@ const categories = [
   { id: "special", label: "House Specials" },
   { id: "drinks", label: "Drinks" },
 ]
+interface MenuCategoriesProps {
+  activeCategory: string
+  setActiveCategory: (categoryId: string) => void
+}
 
-export function MenuCategories() {
-  const [activeCategory, setActiveCategory] = useState("all")
-
+export function MenuCategories({ activeCategory, setActiveCategory }: MenuCategoriesProps) {
   return (
     <div className="mb-12">
       <div className="flex flex-wrap gap-3 justify-center">
